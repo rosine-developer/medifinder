@@ -2,8 +2,10 @@ import 'dotenv/config'
 import { z } from 'zod'
 
 const onVercel = process.env.VERCEL === '1'
+const productionFrontendUrl = 'https://searchmedical.vercel.app'
+const productionBackendUrl = 'https://searchmedicalbackend.vercel.app'
 const frontendUrl = onVercel || process.env.NODE_ENV === 'production'
-  ? 'https://medifinder00.vercel.app'
+  ? productionFrontendUrl
   : 'http://localhost:5173'
 
 const configSchema = z.object({
@@ -29,9 +31,11 @@ export const config = {
   ...parsed.data,
   databaseConfigured: z.string().url().safeParse(process.env.DATABASE_URL).success,
   allowedOrigins: [
+    productionFrontendUrl,
+    productionBackendUrl,
     new URL(parsed.data.APP_BASE_URL).origin,
     // Swagger UI sends the API's own origin when executing POST, PATCH and DELETE.
-    parsed.data.NODE_ENV === 'production' ? 'https://medifinde01.vercel.app' : `http://localhost:${parsed.data.PORT}`,
+    parsed.data.NODE_ENV === 'production' ? productionBackendUrl : `http://localhost:${parsed.data.PORT}`,
     ...parsed.data.CORS_ORIGIN.split(',').map(origin => origin.trim().replace(/\/$/, '')).filter(Boolean),
   ],
   sessionLifetimeMs: 7 * 24 * 60 * 60 * 1000,

@@ -17,7 +17,7 @@ The administrator command prompts for the account name, email, and masked passwo
 
 ## API documentation
 
-Open [Swagger UI](https://medifinde01.vercel.app/api/docs/) or the [OpenAPI specification](https://medifinde01.vercel.app/api/docs/openapi.json). To test connectivity, expand `GET /health`, select **Try it out**, then **Execute**. Swagger UI sends the HTTP-only session cookie set during login and registration.
+Open [Swagger UI](https://searchmedicalbackend.vercel.app/api/docs/) or the [OpenAPI specification](https://searchmedicalbackend.vercel.app/api/docs/openapi.json). To test connectivity, expand `GET /health`, select **Try it out**, then **Execute**. Swagger UI sends the HTTP-only session cookie set during login and registration.
 
 Locally, open `http://localhost:4000/api/docs/`. During installation, `scripts/prepare-swagger.js` copies the Swagger UI assets into `public/api/docs/` for Vercel. Express serves the documentation page, initialization script and OpenAPI specification.
 
